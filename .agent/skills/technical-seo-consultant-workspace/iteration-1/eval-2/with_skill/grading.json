@@ -1,0 +1,57 @@
+{
+  "expectations": [
+    {
+      "text": "Output contains a Quick Answer section formatted for GEO",
+      "passed": true,
+      "evidence": "Found section '## Quick Answer' detailing the clinic's core services and practitioner."
+    },
+    {
+      "text": "Output contains a Key Benefits section",
+      "passed": true,
+      "evidence": "Found section '## Key Benefits' with 4 clear bulleted benefits."
+    },
+    {
+      "text": "Output contains a Frequently Asked Questions section",
+      "passed": true,
+      "evidence": "Found section '## Frequently Asked Questions'."
+    },
+    {
+      "text": "Output includes Panvel local targeting details",
+      "passed": true,
+      "evidence": "Found 'Panvel', 'Navi Mumbai', 'Maharashtra' naturally integrated into headings, text, and schema."
+    },
+    {
+      "text": "Output contains a Physiotherapy or MedicalBusiness schema block",
+      "passed": true,
+      "evidence": "Found combined MedicalBusiness and FAQPage type schema inside ld+json block."
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  },
+  "execution_metrics": {
+    "tool_calls": {},
+    "total_tool_calls": 0,
+    "total_steps": 1,
+    "errors_encountered": 0,
+    "output_chars": 2900,
+    "transcript_chars": 100
+  },
+  "timing": {
+    "executor_duration_seconds": 14.0,
+    "total_duration_seconds": 14.0
+  },
+  "claims": [],
+  "user_notes_summary": {
+    "uncertainties": [],
+    "needs_review": [],
+    "workarounds": []
+  },
+  "eval_feedback": {
+    "suggestions": [],
+    "overall": "No suggestions, evals look solid"
+  }
+}

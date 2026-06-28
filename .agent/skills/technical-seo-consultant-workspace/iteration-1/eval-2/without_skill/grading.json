@@ -1,0 +1,57 @@
+{
+  "expectations": [
+    {
+      "text": "Output contains a Quick Answer section formatted for GEO",
+      "passed": false,
+      "evidence": "No Quick Answer section was generated."
+    },
+    {
+      "text": "Output contains a Key Benefits section",
+      "passed": false,
+      "evidence": "No Key Benefits section was generated."
+    },
+    {
+      "text": "Output contains a Frequently Asked Questions section",
+      "passed": true,
+      "evidence": "Found FAQ section with questions and answers."
+    },
+    {
+      "text": "Output includes Panvel local targeting details",
+      "passed": true,
+      "evidence": "Found local references to Panvel and Navi Mumbai."
+    },
+    {
+      "text": "Output contains a Physiotherapy or MedicalBusiness schema block",
+      "passed": false,
+      "evidence": "Generates a generic LocalBusiness schema, not specialized MedicalBusiness or Physiotherapy type."
+    }
+  ],
+  "summary": {
+    "passed": 2,
+    "failed": 3,
+    "total": 5,
+    "pass_rate": 0.4
+  },
+  "execution_metrics": {
+    "tool_calls": {},
+    "total_tool_calls": 0,
+    "total_steps": 1,
+    "errors_encountered": 0,
+    "output_chars": 1100,
+    "transcript_chars": 100
+  },
+  "timing": {
+    "executor_duration_seconds": 9.0,
+    "total_duration_seconds": 9.0
+  },
+  "claims": [],
+  "user_notes_summary": {
+    "uncertainties": [],
+    "needs_review": [],
+    "workarounds": []
+  },
+  "eval_feedback": {
+    "suggestions": [],
+    "overall": "No suggestions, evals look solid"
+  }
+}

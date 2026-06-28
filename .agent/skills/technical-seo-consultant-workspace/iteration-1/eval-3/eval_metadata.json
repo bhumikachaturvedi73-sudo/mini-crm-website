@@ -1,0 +1,31 @@
+{
+  "eval_id": 3,
+  "eval_name": "url-and-codebase-technical-audit",
+  "prompt": "Perform a Technical SEO audit on the live URL `https://avaniphysiocare.in` and review the project's codebase configurations at `apps/web/src/app`. Review the sitemap, robots, and root layout configurations to identify issues and recommend improvements.",
+  "assertions": [
+    {
+      "name": "checks_sitemap_configuration",
+      "description": "Output reviews sitemap.ts configuration",
+      "type": "contains_text",
+      "value": "sitemap"
+    },
+    {
+      "name": "checks_robots_configuration",
+      "description": "Output reviews robots.ts configuration",
+      "type": "contains_text",
+      "value": "robots"
+    },
+    {
+      "name": "reviews_root_layout",
+      "description": "Output reviews root layout.tsx",
+      "type": "contains_text",
+      "value": "layout"
+    },
+    {
+      "name": "identifies_technical_issues",
+      "description": "Output identifies technical SEO recommendations or fixes",
+      "type": "contains_text",
+      "value": "recommend"
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+:root {
+  /* Brand Accents */
+  --primary:            #a6ff00;
+  --primary-hover:      #8fd900;
+  --primary-foreground: #000000;
+  --accent:             #fa233b;
+  --destructive:        #fb3748;
+  --ring:               #a6ff00;
+
+  /* Surfaces */
+  --background:         #181b25;
+  --sidebar:            #151720;
+  --card:               #1c202b;
+  --popover:            #1c202b;
+
+  /* Borders */
+  --border:             #2a2e3b;
+  --input:              #2a2e3b;
+
+  /* Foregrounds */
+  --foreground:         #f0f2f7;
+  --card-foreground:    #e8eaf2;
+  --muted-foreground:   #8a93a8;
+  --secondary:          #525866;
+
+  /* Status */
+  --success:            #35c500;
+  --warning:            #ffd000;
+  --info:               #3b82f6;
+
+  /* Structure */
+  --radius:             0rem;
+  --sidebar-width:      240px;
+  --sidebar-collapsed:  56px;
+}
+
+.dark {
+  /* Keep same as root as WAV is dark-first */
+  --primary:            #a6ff00;
+  --primary-hover:      #8fd900;
+  --primary-foreground: #000000;
+  --accent:             #fa233b;
+  --destructive:        #fb3748;
+  --ring:               #a6ff00;
+  --background:         #181b25;
+  --sidebar:            #151720;
+  --card:               #1c202b;
+  --popover:            #1c202b;
+  --border:             #2a2e3b;
+  --input:              #2a2e3b;
+  --foreground:         #f0f2f7;
+  --card-foreground:    #e8eaf2;
+  --muted-foreground:   #8a93a8;
+  --secondary:          #525866;
+  --success:            #35c500;
+  --warning:            #ffd000;
+  --info:               #3b82f6;
+  --radius:             0rem;
+}
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-destructive: var(--destructive);
+  --color-sidebar: var(--sidebar);
+  --radius: var(--radius);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 0px; /* Zero-radius policy */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+/* High-tech tech grids */
+.tech-grid {
+  display: grid;
+  gap: 1px;
+  background-color: var(--border);
+  border: 1px solid var(--border);
+}
+
+/* Moving terminal logs details */
+.terminal-line {
+  font-family: 'JetBrains Mono', 'Courier New', Courier, monospace;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+/* WAV high-tech eyebrow */
+.wav-eyebrow {
+  font-size: 0.625rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted-foreground);
+}
+
+/* WAV Stat displays */
+.wav-stat-display {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--foreground);
+}
+
+/* High-tech badge */
+.tech-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 6px 12px;
+  border: 1px solid rgba(166, 255, 0, 0.2);
+  background-color: rgba(166, 255, 0, 0.05);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: 0px; /* Zero-radius policy */
+}
+
+/* Custom marquee */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 25s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Standard hover transition */
+.wav-interactive {
+  transition: background-color 150ms ease,
+              color 150ms ease,
+              border-color 150ms ease,
+              opacity 150ms ease,
+              transform 100ms ease;
+}

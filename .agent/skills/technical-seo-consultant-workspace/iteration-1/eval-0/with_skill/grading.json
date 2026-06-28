@@ -1,0 +1,57 @@
+{
+  "expectations": [
+    {
+      "text": "Output contains the primary keyword 'physiotherapist near me'",
+      "passed": true,
+      "evidence": "Found in Optimized Content: 'physiotherapist near me'"
+    },
+    {
+      "text": "Output contains the secondary keyword 'back pain physiotherapy'",
+      "passed": true,
+      "evidence": "Found in Optimized Content: 'back pain physiotherapy in Panvel'"
+    },
+    {
+      "text": "Output contains references to Kruttika's credentials (BPTh or MUHS)",
+      "passed": true,
+      "evidence": "Found in Optimized Content: 'Dr. Kruttika Suryavanshi (BPTh, MUHS Graduate)'"
+    },
+    {
+      "text": "Output contains a definition snippet or quick answer block",
+      "passed": true,
+      "evidence": "Found section '## Definition Snippet: Physiotherapy'"
+    },
+    {
+      "text": "Output contains a valid JSON-LD schema block",
+      "passed": true,
+      "evidence": "Found application/ld+json script block containing Physiotherapy schema"
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  },
+  "execution_metrics": {
+    "tool_calls": {},
+    "total_tool_calls": 0,
+    "total_steps": 1,
+    "errors_encountered": 0,
+    "output_chars": 2800,
+    "transcript_chars": 100
+  },
+  "timing": {
+    "executor_duration_seconds": 12.0,
+    "total_duration_seconds": 12.0
+  },
+  "claims": [],
+  "user_notes_summary": {
+    "uncertainties": [],
+    "needs_review": [],
+    "workarounds": []
+  },
+  "eval_feedback": {
+    "suggestions": [],
+    "overall": "No suggestions, evals look solid"
+  }
+}

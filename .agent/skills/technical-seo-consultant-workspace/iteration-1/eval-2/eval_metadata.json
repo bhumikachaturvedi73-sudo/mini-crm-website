@@ -1,0 +1,37 @@
+{
+  "eval_id": 2,
+  "eval_name": "geo-faq-and-schema-generation",
+  "prompt": "Generate a 'Quick Answer' block, a 'Key Benefits' section, and an FAQ section optimized for Perplexity and Google AI Overviews based on the services provided by Avani Physio Care. Also generate the complete JSON-LD schema (MedicalBusiness / Physiotherapy) for local SEO in Panvel, Navi Mumbai, Maharashtra.",
+  "assertions": [
+    {
+      "name": "has_quick_answer",
+      "description": "Output contains a Quick Answer section formatted for GEO",
+      "type": "contains_text",
+      "value": "Quick Answer"
+    },
+    {
+      "name": "has_key_benefits",
+      "description": "Output contains a Key Benefits section",
+      "type": "contains_text",
+      "value": "Key Benefits"
+    },
+    {
+      "name": "has_faq_section",
+      "description": "Output contains a Frequently Asked Questions section",
+      "type": "contains_text",
+      "value": "Frequently Asked Questions"
+    },
+    {
+      "name": "contains_local_seo_signals",
+      "description": "Output includes Panvel local targeting details",
+      "type": "contains_text",
+      "value": "Panvel"
+    },
+    {
+      "name": "generates_medical_schema",
+      "description": "Output contains a Physiotherapy or MedicalBusiness schema block",
+      "type": "contains_text",
+      "value": "MedicalBusiness"
+    }
+  ]
+}

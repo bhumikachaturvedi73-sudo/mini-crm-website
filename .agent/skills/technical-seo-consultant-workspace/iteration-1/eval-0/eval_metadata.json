@@ -1,0 +1,37 @@
+{
+  "eval_id": 0,
+  "eval_name": "copy-optimization",
+  "prompt": "I need to optimize the homepage copy for my physiotherapy clinic 'Avani Physio Care' in Panvel, Navi Mumbai. Focus on primary keyword 'physiotherapist near me' and secondary keyword 'back pain physiotherapy Panvel'. Rewrite it to target Grade 6-8 readability, establish EEAT (specifically Kruttika's qualifications/experience), and generate a definition snippet for featured snippets.",
+  "assertions": [
+    {
+      "name": "contains_primary_keyword",
+      "description": "Output contains the primary keyword 'physiotherapist near me'",
+      "type": "contains_text",
+      "value": "physiotherapist near me"
+    },
+    {
+      "name": "contains_secondary_keyword",
+      "description": "Output contains the secondary keyword 'back pain physiotherapy'",
+      "type": "contains_text",
+      "value": "back pain physiotherapy"
+    },
+    {
+      "name": "includes_eeat_info",
+      "description": "Output contains references to Kruttika's credentials (BPTh or MUHS)",
+      "type": "contains_text",
+      "value": "BPTh"
+    },
+    {
+      "name": "contains_definition_snippet",
+      "description": "Output contains a definition snippet or quick answer block",
+      "type": "contains_text",
+      "value": "Definition Snippet"
+    },
+    {
+      "name": "generates_json_ld_schema",
+      "description": "Output contains a valid JSON-LD schema block",
+      "type": "contains_text",
+      "value": "ld+json"
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "skill_name": "technical-seo-consultant",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "I need to optimize the homepage copy for my physiotherapy clinic 'Avani Physio Care' in Panvel, Navi Mumbai. Focus on primary keyword 'physiotherapist near me' and secondary keyword 'back pain physiotherapy Panvel'. Rewrite it to target Grade 6-8 readability, establish EEAT (specifically Kruttika's qualifications/experience), and generate a definition snippet for featured snippets.",
+      "expected_output": "Optimized copy, clear headings, EEAT references, and a definition snippet.",
+      "files": ["e:/HealandMoveByKruttikaSuryavanshi/Project_Brand_And_Copy_Details.md"],
+      "assertions": [
+        {
+          "name": "contains_primary_keyword",
+          "description": "Output contains the primary keyword 'physiotherapist near me'",
+          "type": "contains_text",
+          "value": "physiotherapist near me"
+        },
+        {
+          "name": "contains_secondary_keyword",
+          "description": "Output contains the secondary keyword 'back pain physiotherapy'",
+          "type": "contains_text",
+          "value": "back pain physiotherapy"
+        },
+        {
+          "name": "includes_eeat_info",
+          "description": "Output contains references to Kruttika's credentials (BPTh or MUHS)",
+          "type": "contains_text",
+          "value": "BPTh"
+        },
+        {
+          "name": "contains_definition_snippet",
+          "description": "Output contains a definition snippet or quick answer block",
+          "type": "contains_text",
+          "value": "Definition Snippet"
+        },
+        {
+          "name": "generates_json_ld_schema",
+          "description": "Output contains a valid JSON-LD schema block",
+          "type": "contains_text",
+          "value": "ld+json"
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "prompt": "Review the metadata, headings hierarchy, and accessibility in the Next.js page at `apps/web/src/app/about/page.tsx`. Optimize it for search ranking and Gemini/ChatGPT citation readiness. Return the updated page code with explanations of the changes.",
+      "expected_output": "Updated Next.js page component with clean metadata, heading tags, a11y improvements, and schema injection recommendations.",
+      "files": ["e:/HealandMoveByKruttikaSuryavanshi/apps/web/src/app/about/page.tsx"],
+      "assertions": [
+        {
+          "name": "recommends_nextjs_metadata",
+          "description": "Output includes Next.js Metadata API recommendations (metadata or layout.tsx)",
+          "type": "contains_text",
+          "value": "metadata"
+        },
+        {
+          "name": "optimizes_headings",
+          "description": "Output optimizes the heading structure or fixes H1 hierarchy",
+          "type": "contains_text",
+          "value": "H1"
+        },
+        {
+          "name": "improves_accessibility",
+          "description": "Output addresses accessibility (alt attributes, aria-labels, or landmark elements)",
+          "type": "contains_text",
+          "value": "aria-label"
+        },
+        {
+          "name": "includes_open_graph",
+          "description": "Output reviews or includes Open Graph / social media tags",
+          "type": "contains_text",
+          "value": "Open Graph"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Generate a 'Quick Answer' block, a 'Key Benefits' section, and an FAQ section optimized for Perplexity and Google AI Overviews based on the services provided by Avani Physio Care. Also generate the complete JSON-LD schema (MedicalBusiness / Physiotherapy) for local SEO in Panvel, Navi Mumbai, Maharashtra.",
+      "expected_output": "Quick Answer, Key Benefits, FAQ section, and ready-to-use JSON-LD schema.",
+      "files": ["e:/HealandMoveByKruttikaSuryavanshi/Project_Brand_And_Copy_Details.md"],
+      "assertions": [
+        {
+          "name": "has_quick_answer",
+          "description": "Output contains a Quick Answer section formatted for GEO",
+          "type": "contains_text",
+          "value": "Quick Answer"
+        },
+        {
+          "name": "has_key_benefits",
+          "description": "Output contains a Key Benefits section",
+          "type": "contains_text",
+          "value": "Key Benefits"
+        },
+        {
+          "name": "has_faq_section",
+          "description": "Output contains a Frequently Asked Questions section",
+          "type": "contains_text",
+          "value": "Frequently Asked Questions"
+        },
+        {
+          "name": "contains_local_seo_signals",
+          "description": "Output includes Panvel local targeting details",
+          "type": "contains_text",
+          "value": "Panvel"
+        },
+        {
+          "name": "generates_medical_schema",
+          "description": "Output contains a Physiotherapy or MedicalBusiness schema block",
+          "type": "contains_text",
+          "value": "MedicalBusiness"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Perform a Technical SEO audit on the live URL `https://avaniphysiocare.in` and review the project's codebase configurations at `apps/web/src/app`. Review the sitemap, robots, and root layout configurations to identify issues and recommend improvements.",
+      "expected_output": "Audit report evaluating sitemap.ts, robots.ts, and layout.tsx with specific technical recommendations.",
+      "files": [
+        "e:/HealandMoveByKruttikaSuryavanshi/apps/web/src/app/sitemap.ts",
+        "e:/HealandMoveByKruttikaSuryavanshi/apps/web/src/app/robots.ts",
+        "e:/HealandMoveByKruttikaSuryavanshi/apps/web/src/app/layout.tsx"
+      ],
+      "assertions": [
+        {
+          "name": "checks_sitemap_configuration",
+          "description": "Output reviews sitemap.ts configuration",
+          "type": "contains_text",
+          "value": "sitemap"
+        },
+        {
+          "name": "checks_robots_configuration",
+          "description": "Output reviews robots.ts configuration",
+          "type": "contains_text",
+          "value": "robots"
+        },
+        {
+          "name": "reviews_root_layout",
+          "description": "Output reviews root layout.tsx",
+          "type": "contains_text",
+          "value": "layout"
+        },
+        {
+          "name": "identifies_technical_issues",
+          "description": "Output identifies technical SEO recommendations or fixes",
+          "type": "contains_text",
+          "value": "recommend"
+        }
+      ]
+    }
+  ]
+}

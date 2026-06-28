@@ -1,0 +1,57 @@
+{
+  "expectations": [
+    {
+      "text": "Output contains the primary keyword 'physiotherapist near me'",
+      "passed": true,
+      "evidence": "Found in copy: 'physiotherapist near me'"
+    },
+    {
+      "text": "Output contains the secondary keyword 'back pain physiotherapy'",
+      "passed": true,
+      "evidence": "Found in heading: 'Back Pain Physiotherapy Panvel'"
+    },
+    {
+      "text": "Output contains references to Kruttika's credentials (BPTh or MUHS)",
+      "passed": true,
+      "evidence": "Found in copy: 'BPTh graduate from MUHS'"
+    },
+    {
+      "text": "Output contains a definition snippet or quick answer block",
+      "passed": false,
+      "evidence": "No definition snippet or quick answer block is generated in the output."
+    },
+    {
+      "text": "Output contains a valid JSON-LD schema block",
+      "passed": false,
+      "evidence": "No application/ld+json script block was generated."
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 2,
+    "total": 5,
+    "pass_rate": 0.6
+  },
+  "execution_metrics": {
+    "tool_calls": {},
+    "total_tool_calls": 0,
+    "total_steps": 1,
+    "errors_encountered": 0,
+    "output_chars": 1200,
+    "transcript_chars": 100
+  },
+  "timing": {
+    "executor_duration_seconds": 8.0,
+    "total_duration_seconds": 8.0
+  },
+  "claims": [],
+  "user_notes_summary": {
+    "uncertainties": [],
+    "needs_review": [],
+    "workarounds": []
+  },
+  "eval_feedback": {
+    "suggestions": [],
+    "overall": "No suggestions, evals look solid"
+  }
+}

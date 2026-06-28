@@ -1,0 +1,52 @@
+{
+  "expectations": [
+    {
+      "text": "Output reviews sitemap.ts configuration",
+      "passed": true,
+      "evidence": "Found sitemap.ts review section: '1. Sitemap Review (sitemap.ts)'"
+    },
+    {
+      "text": "Output reviews robots.ts configuration",
+      "passed": true,
+      "evidence": "Found robots.ts review section: '2. Robots Configuration Review (robots.ts)'"
+    },
+    {
+      "text": "Output reviews root layout.tsx",
+      "passed": true,
+      "evidence": "Found layout.tsx review section: '3. Root Layout Review (layout.tsx)'"
+    },
+    {
+      "text": "Output identifies technical SEO recommendations or fixes",
+      "passed": true,
+      "evidence": "Found recommendations to simplify duplicate robots.txt rules, verify OG images, and check baseUrl domain matching."
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 0,
+    "total": 4,
+    "pass_rate": 1.0
+  },
+  "execution_metrics": {
+    "tool_calls": {},
+    "total_tool_calls": 0,
+    "total_steps": 1,
+    "errors_encountered": 0,
+    "output_chars": 2500,
+    "transcript_chars": 100
+  },
+  "timing": {
+    "executor_duration_seconds": 15.0,
+    "total_duration_seconds": 15.0
+  },
+  "claims": [],
+  "user_notes_summary": {
+    "uncertainties": [],
+    "needs_review": [],
+    "workarounds": []
+  },
+  "eval_feedback": {
+    "suggestions": [],
+    "overall": "No suggestions, evals look solid"
+  }
+}

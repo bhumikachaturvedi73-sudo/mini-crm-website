@@ -1,0 +1,31 @@
+{
+  "eval_id": 1,
+  "eval_name": "metadata-and-code-optimization",
+  "prompt": "Review the metadata, headings hierarchy, and accessibility in the Next.js page at `apps/web/src/app/about/page.tsx`. Optimize it for search ranking and Gemini/ChatGPT citation readiness. Return the updated page code with explanations of the changes.",
+  "assertions": [
+    {
+      "name": "recommends_nextjs_metadata",
+      "description": "Output includes Next.js Metadata API recommendations (metadata or layout.tsx)",
+      "type": "contains_text",
+      "value": "metadata"
+    },
+    {
+      "name": "optimizes_headings",
+      "description": "Output optimizes the heading structure or fixes H1 hierarchy",
+      "type": "contains_text",
+      "value": "H1"
+    },
+    {
+      "name": "improves_accessibility",
+      "description": "Output addresses accessibility (alt attributes, aria-labels, or landmark elements)",
+      "type": "contains_text",
+      "value": "aria-label"
+    },
+    {
+      "name": "includes_open_graph",
+      "description": "Output reviews or includes Open Graph / social media tags",
+      "type": "contains_text",
+      "value": "Open Graph"
+    }
+  ]
+}

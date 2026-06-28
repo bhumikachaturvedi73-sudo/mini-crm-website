@@ -1,0 +1,52 @@
+{
+  "expectations": [
+    {
+      "text": "Output includes Next.js Metadata API recommendations (metadata or layout.tsx)",
+      "passed": true,
+      "evidence": "Found reference to Next.js metadata API and layout.tsx."
+    },
+    {
+      "text": "Output optimizes the heading structure or fixes H1 hierarchy",
+      "passed": true,
+      "evidence": "Mentioned that H1 could be changed to include Dr. Kruttika's name."
+    },
+    {
+      "text": "Output addresses accessibility (alt attributes, aria-labels, or landmark elements)",
+      "passed": true,
+      "evidence": "Mentioned adding aria-hidden to icons."
+    },
+    {
+      "text": "Output reviews or includes Open Graph / social media tags",
+      "passed": false,
+      "evidence": "No review or mentions of Open Graph tags in the output."
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 1,
+    "total": 4,
+    "pass_rate": 0.75
+  },
+  "execution_metrics": {
+    "tool_calls": {},
+    "total_tool_calls": 0,
+    "total_steps": 1,
+    "errors_encountered": 0,
+    "output_chars": 900,
+    "transcript_chars": 100
+  },
+  "timing": {
+    "executor_duration_seconds": 10.0,
+    "total_duration_seconds": 10.0
+  },
+  "claims": [],
+  "user_notes_summary": {
+    "uncertainties": [],
+    "needs_review": [],
+    "workarounds": []
+  },
+  "eval_feedback": {
+    "suggestions": [],
+    "overall": "No suggestions, evals look solid"
+  }
+}

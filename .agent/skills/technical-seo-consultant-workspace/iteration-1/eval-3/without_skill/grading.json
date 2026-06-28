@@ -1,0 +1,52 @@
+{
+  "expectations": [
+    {
+      "text": "Output reviews sitemap.ts configuration",
+      "passed": true,
+      "evidence": "Found reference to sitemap.ts."
+    },
+    {
+      "text": "Output reviews robots.ts configuration",
+      "passed": true,
+      "evidence": "Found reference to robots.ts."
+    },
+    {
+      "text": "Output reviews root layout.tsx",
+      "passed": true,
+      "evidence": "Found reference to layout.tsx."
+    },
+    {
+      "text": "Output identifies technical SEO recommendations or fixes",
+      "passed": false,
+      "evidence": "No recommendations or improvements were suggested, only a confirmation that the files look correct."
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 1,
+    "total": 4,
+    "pass_rate": 0.75
+  },
+  "execution_metrics": {
+    "tool_calls": {},
+    "total_tool_calls": 0,
+    "total_steps": 1,
+    "errors_encountered": 0,
+    "output_chars": 900,
+    "transcript_chars": 100
+  },
+  "timing": {
+    "executor_duration_seconds": 10.0,
+    "total_duration_seconds": 10.0
+  },
+  "claims": [],
+  "user_notes_summary": {
+    "uncertainties": [],
+    "needs_review": [],
+    "workarounds": []
+  },
+  "eval_feedback": {
+    "suggestions": [],
+    "overall": "No suggestions, evals look solid"
+  }
+}
