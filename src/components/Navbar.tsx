@@ -3,9 +3,8 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, Rocket } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import ThemeToggle from "@/components/ui/ThemeToggle";
 
 const navLinks = [
   { name: "Home", href: "/" },
@@ -24,63 +23,77 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.scrollY > 10) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
+      setScrolled(window.scrollY > 20);
     };
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Close mobile menu on path changes
   useEffect(() => {
     setIsOpen(false);
   }, [pathname]);
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full transition-all duration-300 ${
-        scrolled
-          ? "bg-background/80 backdrop-blur-md border-b border-border shadow-none"
-          : "bg-transparent border-b border-transparent"
-      }`}
+      style={{
+        position: "sticky",
+        top: 0,
+        zIndex: 50,
+        backgroundColor: scrolled ? "var(--navbar-bg)" : "transparent",
+        backdropFilter: scrolled ? "blur(12px)" : "none",
+        borderBottom: scrolled ? "1px solid var(--navbar-border)" : "1px solid transparent",
+        transition: "background-color 300ms ease, border-color 300ms ease, backdrop-filter 300ms ease",
+      }}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 items-center justify-between">
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", height: "68px" }}>
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 group">
-            <div className="flex h-9 w-9 items-center justify-center rounded-none bg-primary/10 border border-primary/20 text-primary shadow-none group-hover:scale-105 transition-transform duration-150">
-              <Rocket className="h-4 w-4" />
-            </div>
-            <span className="font-extrabold text-lg tracking-tighter uppercase">
-              <span className="text-primary">WAV</span><span className="text-foreground">-CRM</span>
+          <Link href="/" style={{ textDecoration: "none", display: "flex", alignItems: "center", gap: "0.5rem" }}>
+            <span
+              style={{
+                fontFamily: '"Inter", system-ui, sans-serif',
+                fontWeight: 900,
+                fontSize: "1.375rem",
+                letterSpacing: "-0.04em",
+                color: "var(--foreground)",
+                lineHeight: 1,
+              }}
+            >
+              WAV
+              <span style={{ color: "var(--primary)" }}>.</span>
+            </span>
+            <span
+              style={{
+                fontFamily: '"Inter", system-ui, sans-serif',
+                fontWeight: 700,
+                fontSize: "0.625rem",
+                textTransform: "uppercase",
+                letterSpacing: "0.12em",
+                color: "var(--muted-foreground)",
+                lineHeight: 1,
+                paddingTop: "2px",
+              }}
+            >
+              CRM
             </span>
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex gap-1 lg:gap-2">
+          <nav className="hidden md:flex items-center gap-1">
             {navLinks.map((link) => {
               const isActive = pathname === link.href;
               return (
                 <Link
                   key={link.name}
                   href={link.href}
-                  className={`relative px-3 py-2 text-sm font-semibold rounded-none transition-colors duration-150 ${
-                    isActive
-                      ? "text-primary"
-                      : "text-foreground/80 hover:text-foreground hover:bg-border/10"
-                  }`}
+                  className={`nav-link ${isActive ? "text-primary" : ""}`}
+                  style={{
+                    padding: "8px 12px",
+                    color: isActive ? "var(--primary)" : undefined,
+                  }}
                 >
                   {link.name}
-                  {isActive && (
-                    <motion.span
-                      layoutId="activeNavIndicator"
-                      className="absolute bottom-0 left-3 right-3 h-0.5 bg-primary"
-                      transition={{ type: "spring", stiffness: 350, damping: 30 }}
-                    />
-                  )}
                 </Link>
               );
             })}
@@ -88,30 +101,45 @@ export default function Navbar() {
 
           {/* Desktop Right Buttons */}
           <div className="hidden md:flex items-center gap-4">
-            <ThemeToggle />
             <Link
               href="/login"
-              className="text-sm font-semibold hover:text-primary transition-colors duration-150"
+              style={{
+                fontSize: "0.875rem",
+                fontWeight: 600,
+                color: "var(--muted-foreground)",
+                textDecoration: "none",
+                transition: "color 150ms ease",
+              }}
+              onMouseEnter={(e) => ((e.target as HTMLElement).style.color = "var(--foreground)")}
+              onMouseLeave={(e) => ((e.target as HTMLElement).style.color = "var(--muted-foreground)")}
             >
               Sign In
             </Link>
             <Link
               href="/signup"
-              className="inline-flex h-9 items-center justify-center rounded-none bg-primary px-4 py-2 text-xs font-extrabold text-black hover:bg-primary-hover shadow-none transition-all duration-150 cursor-pointer"
+              className="btn-wav-primary"
+              style={{
+                padding: "10px 20px",
+                fontSize: "0.8125rem",
+              }}
             >
               Start Free Trial
             </Link>
           </div>
 
-          {/* Mobile Right Controls */}
           <div className="flex md:hidden items-center gap-3">
-            <ThemeToggle />
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="rounded-none p-2 hover:bg-border/20 transition-colors cursor-pointer text-foreground"
-              aria-label="Toggle Menu"
+              style={{
+                background: "none",
+                border: "1px solid var(--border)",
+                padding: "8px",
+                cursor: "pointer",
+                color: "var(--foreground)",
+              }}
+              aria-label="Toggle navigation"
             >
-              {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+              {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
           </div>
         </div>
@@ -125,35 +153,63 @@ export default function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2 }}
-            className="md:hidden border-b border-border bg-background"
+            style={{
+              borderBottom: "1px solid var(--border)",
+              backgroundColor: "var(--background)",
+            }}
+            className="md:hidden"
           >
-            <div className="space-y-1 px-4 pb-4 pt-2 shadow-none">
+            <div style={{ padding: "8px 16px 16px 16px" }} className="space-y-1">
               {navLinks.map((link) => {
                 const isActive = pathname === link.href;
                 return (
                   <Link
                     key={link.name}
                     href={link.href}
-                    className={`block px-3 py-2 text-base font-semibold rounded-none ${
-                      isActive
-                        ? "bg-primary/10 text-primary border-l-2 border-primary"
-                        : "text-foreground hover:bg-border/10"
-                    }`}
+                    style={{
+                      display: "block",
+                      padding: "10px 16px",
+                      color: isActive ? "var(--primary)" : "var(--foreground)",
+                      fontSize: "0.875rem",
+                      fontWeight: 600,
+                      textDecoration: "none",
+                      backgroundColor: isActive ? "rgba(255, 208, 0, 0.05)" : "transparent",
+                      borderLeft: isActive ? "2px solid var(--primary)" : "2px solid transparent",
+                    }}
                   >
                     {link.name}
                   </Link>
                 );
               })}
-              <div className="border-t border-border pt-4 mt-2 flex flex-col gap-2">
+              <div style={{ borderTop: "1px solid var(--border)", paddingTop: "16px", marginTop: "8px" }} className="flex flex-col gap-2">
                 <Link
                   href="/login"
-                  className="flex w-full items-center justify-center rounded-none border border-border px-4 py-2 text-sm font-semibold text-foreground hover:bg-border/10"
+                  style={{
+                    display: "flex",
+                    width: "100%",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    border: "1px solid var(--border)",
+                    padding: "10px",
+                    fontSize: "0.875rem",
+                    fontWeight: 600,
+                    color: "var(--foreground)",
+                    textDecoration: "none",
+                  }}
                 >
                   Sign In
                 </Link>
                 <Link
                   href="/signup"
-                  className="flex w-full items-center justify-center rounded-none bg-primary px-4 py-2 text-sm font-extrabold text-black hover:bg-primary-hover shadow-none"
+                  className="btn-wav-primary"
+                  style={{
+                    display: "flex",
+                    width: "100%",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    padding: "10px",
+                    fontSize: "0.875rem",
+                  }}
                 >
                   Start Free Trial
                 </Link>

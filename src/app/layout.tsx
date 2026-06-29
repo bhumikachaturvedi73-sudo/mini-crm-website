@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import WhatsAppButton from "@/components/ui/WhatsAppButton";
+import { MotionConfig } from "framer-motion";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -57,9 +59,12 @@ export default function RootLayout({
       </head>
       <body className="flex min-h-screen flex-col bg-background text-foreground selection:bg-primary/20 transition-colors duration-300">
         <ThemeProvider>
-          <Navbar />
-          <main className="flex-grow">{children}</main>
-          <Footer />
+          <MotionConfig reducedMotion="user">
+            <Navbar />
+            <main className="flex-grow">{children}</main>
+            <Footer />
+            <WhatsAppButton />
+          </MotionConfig>
         </ThemeProvider>
       </body>
     </html>

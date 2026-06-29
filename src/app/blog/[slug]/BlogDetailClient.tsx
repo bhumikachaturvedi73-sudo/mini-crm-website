@@ -1,8 +1,9 @@
 "use client";
 
-import React, { use } from "react";
+import React from "react";
 import Link from "next/link";
-import { ArrowLeft, Calendar, User, Clock, Bookmark, Share2 } from "lucide-react";
+import { ArrowLeft, Calendar, Clock, Bookmark, Share2 } from "lucide-react";
+import FadeIn from "@/components/animation/FadeIn";
 
 interface BlogPostDetails {
   slug: string;
@@ -45,7 +46,7 @@ const postsDetails: Record<string, BlogPostDetails> = {
           Every stage in your Kanban board must have a binary definition. For example, a deal moves to "Meeting Booked" only when a calendar sync event is logged, and moves to "Proposal Sent" only when an attachment is uploaded. Clear rules remove guesswork from sales forecasts.
         </p>
 
-        <blockquote className="border-l-4 border-primary pl-4 my-6 italic text-foreground font-medium bg-border/20 py-3 pr-3 rounded-none">
+        <blockquote className="border-l-4 border-primary pl-4 my-6 italic text-foreground font-medium bg-card border-y border-r border-border py-3 pr-3 rounded-none">
           "Standardized processes convert 35% more pipeline deals simply because leads are followed up with at the optimal time."
         </blockquote>
 
@@ -93,7 +94,7 @@ const postsDetails: Record<string, BlogPostDetails> = {
     content: (
       <div className="space-y-6 text-sm md:text-base text-muted-foreground leading-relaxed text-left">
         <p>
-          In client relations, communication gaps can lead to lost trust. If an agent calls a customer without realizing they spoke to support an hour earlier, it makes the company look disorganized. Automated logs reconcile contact data across all channels to build lasting relationships.
+          In client relationships, communication gaps can lead to lost trust. If an agent calls a customer without realizing they spoke to support an hour earlier, it makes the company look disorganized. Automated logs reconcile contact data across all channels to build lasting relationships.
         </p>
 
         <h3 className="text-xl font-bold text-foreground mt-8 uppercase">Unified Timeline Syncing</h3>
@@ -113,61 +114,81 @@ export default function BlogDetailClient({ slug }: BlogDetailClientProps) {
   const post = postsDetails[slug] || postsDetails["how-to-scale-sales-pipeline"];
 
   return (
-    <article className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
-      {/* Back to Blog */}
-      <div className="mb-8 text-left">
-        <Link
-          href="/blog"
-          className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:text-primary-hover uppercase tracking-wider"
-        >
-          <ArrowLeft className="h-4 w-4" /> Back to Blog Articles
-        </Link>
-      </div>
+    <div className="relative overflow-hidden bg-background">
+      {/* Background Grids */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          inset: 0,
+          backgroundImage: `
+            linear-gradient(rgba(255, 255, 255, 0.01) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.01) 1px, transparent 1px)
+          `,
+          backgroundSize: "60px 60px",
+          maskImage: "radial-gradient(ellipse 50% 50% at 50% 10%, black, transparent 80%)",
+          WebkitMaskImage: "radial-gradient(ellipse 50% 50% at 50% 10%, black, transparent 80%)",
+          pointerEvents: "none",
+          zIndex: 0,
+        }}
+      />
 
-      {/* Header Info */}
-      <header className="space-y-6 border-b border-border/80 pb-8 text-left">
-        <span className="text-xs font-bold text-primary bg-primary/10 px-3 py-1 rounded-none uppercase tracking-widest border border-primary/20">
-          {post.category}
-        </span>
-        <h1 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl md:text-5xl leading-tight uppercase">
-          {post.title}
-        </h1>
+      <article className="mx-auto max-w-4xl px-4 py-24 sm:px-6 lg:px-8 relative z-10">
+        {/* Back to Blog */}
+        <FadeIn direction="up" delay={0.1} className="mb-8 text-left">
+          <Link
+            href="/blog"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:text-primary-hover uppercase tracking-wider"
+          >
+            <ArrowLeft className="h-4 w-4" /> Back to Blog Articles
+          </Link>
+        </FadeIn>
 
-        <div className="flex flex-wrap items-center justify-between gap-4 pt-4">
-          <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-full bg-primary text-black flex items-center justify-center font-bold text-sm shadow-none">
-              {post.author.split(" ").map(n => n[0]).join("")}
+        {/* Header Info */}
+        <FadeIn direction="up" delay={0.2} className="space-y-6 border-b border-border pb-8 text-left">
+          <span className="text-xs font-bold text-primary bg-primary/10 px-3 py-1 rounded-none uppercase tracking-widest border border-primary/20">
+            {post.category}
+          </span>
+          <h1 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl md:text-5xl leading-tight uppercase">
+            {post.title}
+          </h1>
+
+          <div className="flex flex-wrap items-center justify-between gap-4 pt-4">
+            <div className="flex items-center gap-3">
+              <div className="h-10 w-10 rounded-none bg-primary text-black flex items-center justify-center font-bold text-sm shadow-none">
+                {post.author.split(" ").map(n => n[0]).join("")}
+              </div>
+              <div>
+                <p className="font-bold text-sm text-foreground uppercase">{post.author}</p>
+                <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">{post.role}</p>
+              </div>
             </div>
-            <div>
-              <p className="font-bold text-sm text-foreground uppercase">{post.author}</p>
-              <p className="text-xs text-muted-foreground uppercase font-bold tracking-wider">{post.role}</p>
+
+            <div className="flex items-center gap-4 text-xs text-muted-foreground font-mono">
+              <span className="flex items-center gap-1"><Calendar className="h-3.5 w-3.5" /> {post.date}</span>
+              <span className="flex items-center gap-1"><Clock className="h-3.5 w-3.5" /> {post.readTime}</span>
             </div>
           </div>
+        </FadeIn>
 
-          <div className="flex items-center gap-4 text-xs text-muted-foreground">
-            <span className="flex items-center gap-1"><Calendar className="h-3.5 w-3.5" /> {post.date}</span>
-            <span className="flex items-center gap-1"><Clock className="h-3.5 w-3.5" /> {post.readTime}</span>
+        {/* Main Body Content */}
+        <FadeIn direction="none" delay={0.3} className="py-10">
+          {post.content}
+        </FadeIn>
+
+        {/* Share / Save Actions Footer */}
+        <FadeIn direction="up" className="border-t border-border pt-8 mt-6 flex justify-between items-center text-xs text-muted-foreground uppercase tracking-widest font-bold">
+          <div className="flex gap-4">
+            <button className="flex items-center gap-1 hover:text-primary transition-colors cursor-pointer">
+              <Bookmark className="h-4 w-4" /> Save
+            </button>
+            <button className="flex items-center gap-1 hover:text-primary transition-colors cursor-pointer">
+              <Share2 className="h-4 w-4" /> Share
+            </button>
           </div>
-        </div>
-      </header>
-
-      {/* Main Body Content */}
-      <div className="py-10">
-        {post.content}
-      </div>
-
-      {/* Share / Save Actions Footer */}
-      <div className="border-t border-border/80 pt-8 mt-6 flex justify-between items-center text-xs text-muted-foreground uppercase tracking-widest font-bold">
-        <div className="flex gap-4">
-          <button className="flex items-center gap-1 hover:text-primary transition-colors cursor-pointer">
-            <Bookmark className="h-4 w-4" /> Save
-          </button>
-          <button className="flex items-center gap-1 hover:text-primary transition-colors cursor-pointer">
-            <Share2 className="h-4 w-4" /> Share
-          </button>
-        </div>
-        <span>Enjoying the blog?</span>
-      </div>
-    </article>
+          <span>Enjoying the blog?</span>
+        </FadeIn>
+      </article>
+    </div>
   );
 }

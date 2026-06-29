@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { HelpCircle, Search, Sparkles } from "lucide-react";
-import Accordion from "@/components/ui/Accordion";
+import FAQAccordion from "@/components/ui/FAQAccordion";
+import FadeIn from "@/components/animation/FadeIn";
 
 interface FAQItem {
   question: string;
@@ -105,84 +107,123 @@ export default function FAQClient() {
   });
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-      {/* Page Header */}
-      <div className="text-center max-w-3xl mx-auto mb-16">
-        <div className="tech-badge mb-4">
-          <Sparkles className="h-3.5 w-3.5" /> Frequently Asked Questions
-        </div>
-        <h1 className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl uppercase">
-          Everything You Need to Know
-        </h1>
-        <p className="mt-4 text-sm text-muted-foreground">
-          Find detailed information about user accounts, data security, billing cycles, and customization features.
-        </p>
-      </div>
+    <div className="relative overflow-hidden bg-background text-foreground">
+      {/* Background Grids */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          inset: 0,
+          backgroundImage: `
+            linear-gradient(rgba(255, 255, 255, 0.01) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.01) 1px, transparent 1px)
+          `,
+          backgroundSize: "60px 60px",
+          maskImage: "radial-gradient(ellipse 50% 50% at 50% 10%, black, transparent 80%)",
+          WebkitMaskImage: "radial-gradient(ellipse 50% 50% at 50% 10%, black, transparent 80%)",
+          pointerEvents: "none",
+          zIndex: 0,
+        }}
+      />
 
-      {/* Filters: Search & Categories */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-border/80 pb-6 mb-12 max-w-3xl mx-auto">
-        {/* Category Tabs */}
-        <div className="flex bg-border/20 rounded-none p-0.5 self-start sm:self-auto flex-wrap">
-          {(["all", "general", "features", "billing", "security"] as const).map((cat) => (
-            <button
-              key={cat}
-              onClick={() => setActiveCategory(cat)}
-              className={`px-3 py-1.5 text-xs font-semibold rounded-none transition-all capitalize cursor-pointer ${
-                activeCategory === cat
-                  ? "bg-background text-primary"
-                  : "text-muted hover:text-foreground"
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
+      <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8 relative z-10">
+        {/* Page Header */}
+        <div className="text-center max-w-3xl mx-auto mb-16">
+          <FadeIn direction="up" delay={0.1}>
+            <div className="tech-badge mb-4">
+              <Sparkles className="h-3.5 w-3.5" /> Frequently Asked Questions
+            </div>
+          </FadeIn>
+          <FadeIn direction="up" delay={0.2}>
+            <h1 className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl uppercase">
+              Everything You Need to Know
+            </h1>
+          </FadeIn>
+          <FadeIn direction="up" delay={0.3}>
+            <p className="mt-4 text-sm text-muted-foreground">
+              Find detailed information about user accounts, data security, billing cycles, and customization features.
+            </p>
+          </FadeIn>
         </div>
 
-        {/* Search Bar Input */}
-        <div className="relative w-full sm:max-w-xs">
-          <Search className="absolute left-3 top-2.5 h-4 w-4 text-muted" />
-          <input
-            type="text"
-            placeholder="Search FAQs..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full rounded-none border border-border bg-background pl-9 pr-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-primary/50 text-foreground"
-          />
-        </div>
-      </div>
-
-      {/* Accordion List Container */}
-      <div className="max-w-3xl mx-auto min-h-[300px]">
-        {filteredFaqs.length > 0 ? (
-          <Accordion items={filteredFaqs} />
-        ) : (
-          <div className="py-20 border border-dashed border-border rounded-none text-center">
-            <p className="text-muted text-sm font-semibold">No questions match your search query.</p>
-            <button
-              onClick={() => { setSearchQuery(""); setActiveCategory("all"); }}
-              className="mt-4 text-xs text-primary font-bold hover:underline"
-            >
-              Reset search filters
-            </button>
+        {/* Filters: Search & Categories */}
+        <FadeIn direction="up" delay={0.4} className="flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-border pb-6 mb-12 max-w-3xl mx-auto">
+          {/* Category Tabs */}
+          <div className="flex bg-card rounded-none p-0.5 self-start sm:self-auto flex-wrap border border-border">
+            {(["all", "general", "features", "billing", "security"] as const).map((cat) => (
+              <button
+                key={cat}
+                onClick={() => setActiveCategory(cat)}
+                className={`px-3 py-1.5 text-xs font-semibold rounded-none transition-all capitalize cursor-pointer ${
+                  activeCategory === cat
+                    ? "bg-[#181b25] text-primary"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
           </div>
-        )}
-      </div>
 
-      {/* Still Have Questions Banner */}
-      <div className="mt-20 text-center rounded-none bg-primary/5 border border-primary/20 p-8 md:p-12 max-w-3xl mx-auto">
-        <HelpCircle className="h-10 w-10 text-primary mx-auto mb-4" />
-        <h2 className="text-2xl font-bold text-foreground uppercase">Still have questions?</h2>
-        <p className="text-sm text-muted-foreground mt-2 max-w-md mx-auto">
-          Can't find the answers you're looking for? Reach out to our dedicated support team and we will get back to you within 2 hours.
-        </p>
-        <div className="mt-6">
-          <a
-            href="/contact"
-            className="inline-flex h-11 items-center justify-center rounded-none bg-primary hover:bg-primary-hover px-5 text-sm font-bold text-black uppercase tracking-wider transition-colors cursor-pointer"
-          >
-            Contact Customer Support
-          </a>
+          {/* Search Bar Input */}
+          <div className="relative w-full sm:max-w-xs">
+            <Search className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
+            <input
+              type="text"
+              placeholder="Search FAQs..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full rounded-none border border-border bg-background pl-9 pr-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-primary/50 text-foreground"
+            />
+          </div>
+        </FadeIn>
+
+        {/* Accordion List Container */}
+        <div className="max-w-3xl mx-auto min-h-[300px] text-left">
+          {filteredFaqs.length > 0 ? (
+            <FAQAccordion items={filteredFaqs} />
+          ) : (
+            <div className="py-20 border border-dashed border-border rounded-none text-center">
+              <p className="text-muted-foreground text-sm font-semibold">No questions match your search query.</p>
+              <button
+                onClick={() => { setSearchQuery(""); setActiveCategory("all"); }}
+                className="mt-4 text-xs text-primary font-bold hover:underline"
+              >
+                Reset search filters
+              </button>
+            </div>
+          )}
         </div>
+
+        {/* Still Have Questions Banner */}
+        <FadeIn direction="up" className="mt-20 text-center rounded-none bg-card border border-border p-8 md:p-12 max-w-3xl mx-auto relative overflow-hidden">
+          <div
+            aria-hidden="true"
+            style={{
+              position: "absolute",
+              top: 0,
+              right: 0,
+              width: "250px",
+              height: "250px",
+              background: "radial-gradient(circle, rgba(166,255,0,0.04) 0%, transparent 70%)",
+              borderRadius: "50%",
+              pointerEvents: "none",
+            }}
+          />
+          <HelpCircle className="h-10 w-10 text-primary mx-auto mb-4 relative z-10" />
+          <h2 className="text-2xl font-bold text-foreground uppercase relative z-10">Still have questions?</h2>
+          <p className="text-sm text-muted-foreground mt-2 max-w-md mx-auto relative z-10">
+            Can't find the answers you're looking for? Reach out to our dedicated support team and we will get back to you within 2 hours.
+          </p>
+          <div className="mt-6 relative z-10">
+            <Link
+              href="/contact"
+              className="btn-wav-primary"
+            >
+              Contact Customer Support
+            </Link>
+          </div>
+        </FadeIn>
       </div>
     </div>
   );
